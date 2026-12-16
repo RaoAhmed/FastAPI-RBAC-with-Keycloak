@@ -4,11 +4,13 @@
 
 **Secure your APIs with centralized identity, signed JWTs, and role-based access control.**
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![Keycloak](https://img.shields.io/badge/Keycloak-OIDC-4D4D4D?logo=keycloak&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-RS256-000000?logo=jsonwebtokens&logoColor=white)
-![Pydantic](https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" height=30/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" height=30/>
+  <img src="https://img.shields.io/badge/Keycloak-OIDC-4D4D4D?logo=keycloak&logoColor=white" height=30/>
+  <img src="https://img.shields.io/badge/JWT-RS256-000000?logo=jsonwebtokens&logoColor=white" height=30/>
+  <img src="https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white" height=30/>
+</p>
 
 [Architecture](#-architecture) •
 [Keycloak Setup](#-keycloak-setup) •
@@ -21,7 +23,9 @@
 
 ---
 
-## ✨ Overview
+<h2 style="color: #58A6FF">
+  01 / Project Overview
+</h2>
 
 Modern microservices need authorization that enforces strict access boundaries **without cluttering business logic**. This project decouples identity from application code:
 
@@ -29,7 +33,7 @@ Modern microservices need authorization that enforces strict access boundaries *
 - **FastAPI** verifies every token against Keycloak's JWKS endpoint and grants access based on claims inside it.
 - **Roles** (`admin`, `auditor`, `user`) map to permissions, enforcing the principle of least privilege and simplifying compliance audits.
 
-### Highlights
+<h3 style="color: #79C0FF"> Highlights </h3>
 
 | | |
 |---|---|
@@ -41,7 +45,8 @@ Modern microservices need authorization that enforces strict access boundaries *
 
 ---
 
-## 🏗 Architecture
+<h2 style="color: #00FF9C"> 02 / Architecture </h2>
+
 
 ```mermaid
 sequenceDiagram
@@ -67,8 +72,11 @@ sequenceDiagram
 ```
 
 ---
-
-## 🛠 Keycloak Setup
+<h2>
+    <span style="color: #C9A227">
+        03 / Keycloak Setup
+    </span>
+</h2>
 
 Configure Keycloak before writing any Python: create a realm, register the backend as a client, define roles, and assign them to users.
 
@@ -151,8 +159,9 @@ Assigned roles determine what Keycloak injects into the token's **`realm_access.
 </p>
 
 ---
-
-## 💻 Implementation
+<h2 style="color: #58A6FF">
+    04 / Implementation
+</h2>
 
 RBAC is enforced with FastAPI's dependency injection, **PyJWT** for cryptographic verification, and **Colorama** for colored terminal logging.
 
@@ -288,7 +297,7 @@ def configure_system(client_info: User = Depends(has_role(["admin"]))):
         "client_info": client_info,
     }
 
-# 📋 Auditor or admin (decorator dependency)
+# Auditor or admin (decorator dependency)
 @app.get("/api/compliance/reports",
          dependencies=[Depends(has_role(["auditor", "admin"]))])
 def get_compliance_reports():
@@ -302,13 +311,13 @@ def get_compliance_reports():
         },
     }
 
-# 📊 Any internal role
+# Any internal role
 @app.get("/api/dashboard",
          dependencies=[Depends(has_role(["user", "auditor", "admin"]))])
 def get_dashboard():
     return {"message": "Access granted to dashboard endpoint."}
 
-# 🙋 Any authenticated user
+# Any authenticated user
 @app.get("/api/current_user")
 def get_who_am_i(client_info: User = Depends(get_current_user)):
     return {
@@ -319,7 +328,9 @@ def get_who_am_i(client_info: User = Depends(get_current_user)):
 
 ---
 
-## 🧪 Testing RBAC
+<h2 style="color: #FF4D6D">
+    05 / Testing RBAC
+</h2>
 
 Run the app and open Swagger UI at **`http://localhost:8000/docs`**.
 
@@ -336,7 +347,7 @@ Click **Authorize** and sign in with Keycloak credentials. This fetches an acces
   <em>Figure 8: Swagger UI OAuth2 authentication</em>
 </p>
 
-### 2. ✅ Identity check: `200 OK`
+### 2. Identity check: `200 OK`
 
 `GET /api/current_user` with a valid token returns the user's username, email, and roles.
 
@@ -345,7 +356,7 @@ Click **Authorize** and sign in with Keycloak credentials. This fetches an acces
   <em>Figure 9: <code>/api/current_user</code> returns decoded claims</em>
 </p>
 
-### 3. ✅ Authorized admin: `200 OK`
+### 3. Authorized admin: `200 OK`
 
 `jmercer_x` holds the `admin` role, so `/api/admin/console` grants access.
 
@@ -354,7 +365,7 @@ Click **Authorize** and sign in with Keycloak credentials. This fetches an acces
   <em>Figure 10: Admin endpoint with the <code>admin</code> role</em>
 </p>
 
-### 4. ⛔ Role mismatch: `403 Forbidden`
+### 4. Role mismatch: `403 Forbidden`
 
 An authenticated user without `admin` is blocked, and the response spells out required vs. assigned roles.
 
@@ -365,7 +376,9 @@ An authenticated user without `admin` is blocked, and the response spells out re
 
 ---
 
-## 📊 Authorization Matrix
+<h2 style="color: #0F766E">
+    06 / Authorization Matrix
+</h2>
 
 | Endpoint | Method | Allowed Roles | Guard | Unauthorized | Forbidden |
 |---|:---:|---|---|:---:|:---:|
@@ -378,14 +391,16 @@ An authenticated user without `admin` is blocked, and the response spells out re
 
 ---
 
-## 🚀 Production Best Practices
+<h2 style="color: #00FF9C">
+    07 / Production Best Practices
+</h2>
 
-- ⏱ **Short-lived access tokens and refresh rotation.** Use 5 to 15 minute lifespans with refresh tokens to shrink the window if a token is intercepted.
-- 🎯 **Strict audience and issuer validation.** Always verify `iss` and `aud`. Skipping audience checks lets tokens issued for other services be replayed against your API.
-- 🔒 **Least privilege with scoped client roles.** Realm roles are global; client roles are scoped to `backend-api`. Prefer client roles for application-specific permissions.
-- 🗝 **Secrets in the environment.** Never hardcode realm URLs, client secrets, or credentials. Load them with Pydantic `BaseSettings` or environment variables.
-- 🌐 **TLS everywhere.** Run Keycloak and FastAPI behind HTTPS to prevent Bearer token sniffing.
-- 🪵 **Don't log tokens.** Raw tokens and decoded claims are credentials. Avoid printing them outside local debugging.
+- **Short-lived access tokens and refresh rotation.** Use 5 to 15 minute lifespans with refresh tokens to shrink the window if a token is intercepted.
+- **Strict audience and issuer validation.** Always verify `iss` and `aud`. Skipping audience checks lets tokens issued for other services be replayed against your API.
+- **Least privilege with scoped client roles.** Realm roles are global; client roles are scoped to `backend-api`. Prefer client roles for application-specific permissions.
+- **Secrets in the environment.** Never hardcode realm URLs, client secrets, or credentials. Load them with Pydantic `BaseSettings` or environment variables.
+- **TLS everywhere.** Run Keycloak and FastAPI behind HTTPS to prevent Bearer token sniffing.
+- **Don't log tokens.** Raw tokens and decoded claims are credentials. Avoid printing them outside local debugging.
 
 ---
 
