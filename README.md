@@ -5,7 +5,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" height=30/>
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" height=30/>
-  <img src="https://img.shields.io/badge/Keycloak-OIDC-4D4D4D?logo=keycloak&logoColor=white" height=30/>
+  <img src="https://img.shields.io/badge/Keycloak-OIDC-58A6FF?logo=keycloak&logoColor=white&labelColor=4D4D4D" height=30/>
   <img src="https://img.shields.io/badge/JWT-RS256-000000?logo=jsonwebtokens&logoColor=white" height=30/>
   <img src="https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white" height=30/>
 </p>
