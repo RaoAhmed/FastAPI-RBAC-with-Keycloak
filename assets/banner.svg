@@ -1,0 +1,31 @@
+
+<svg width="1200" height="300" viewBox="0 0 1200 300"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141e30"/>
+      <stop offset="100%" stop-color="#243b55"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+
+  <text x="600" y="130"
+        font-size="48"
+        font-family="Arial"
+        fill="#ffffff"
+        text-anchor="middle"
+        font-weight="bold">
+    🔐 FastAPI RBAC with Keycloak
+  </text>
+
+  <text x="600" y="185"
+        font-size="24"
+        font-family="Arial"
+        fill="#ffffff"
+        text-anchor="middle">
+    Secure your APIs with centralized identity, signed JWTs, and role-based access control.
+  </text>
+
+</svg>

@@ -1,9 +1,7 @@
 <div align="center">
 
-# 🔐 FastAPI RBAC with Keycloak
-
-**Secure your APIs with centralized identity, signed JWTs, and role-based access control.**
-
+<img src="./assets/banner.svg">
+<br><br>
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" height=30/>
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" height=30/>
